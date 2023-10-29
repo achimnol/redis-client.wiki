@@ -2,8 +2,8 @@ Welcome to the redis-client wiki!
 
 ## Ideation
 
-* Connection Pool
-* Retry
+* [[Connection Pool]]
+* [[Retry subsystem]]
 * Sentinel support
 * Cluster support
-* Tracing
+* [[Tracing]]
