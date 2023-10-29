@@ -1,5 +1,25 @@
 Connection pools keeps a set of connections that can be reused over time.
 
+## Reference: redis-py
+
+redis-py wraps a connection or a connection pool with a high-level client class combined with a command mixin.
+For instance, redis-py 5.0.1 has introduce a new API `Redis.from_pool()`, which should be the default.
+
+## Our approach
+
+The redis-py's design itself sounds, but we need to cleanly separate the options passed to:
+- The command mixin
+- The connection pool
+- The connection socket
+
+There is no final form decided yet, but the connection pool API should be stable from the beginning.
+### Ideas
+
+1. Make different client objects that implements different connection management schemes.
+1. Use the redis-py way: `Client.from_pool()`, `Client.from_url()`, but with clearer semantics: pool vs. single connection.
+
+## Blocking commands and blocking connection pool
+
 Since several Redis commands work differently, such as blocking commands, we need a special care for them when implementing acquire/release semantics.
 
 (TODO)
