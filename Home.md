@@ -4,6 +4,5 @@ Welcome to the redis-client wiki!
 
 * [[Connection Pool]]
 * [[Retry subsystem]]
-* Sentinel support
-* Cluster support
+* [[Sentinel/cluster support]]
 * [[Tracing]]
