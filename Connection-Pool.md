@@ -18,7 +18,7 @@ The redis-py's design itself sounds, but we need to cleanly separate the options
 - The connection socket
 
 There is no final form decided yet, but the connection pool API should be stable from the beginning.
-### Ideas
+### Potential approaches
 
 1. Make different client objects that implements different connection management schemes.
 1. Use the redis-py way: `Client.from_pool()`, `Client.from_url()`, but with clearer semantics: pool vs. single connection.
@@ -28,6 +28,8 @@ There is no final form decided yet, but the connection pool API should be stable
 Since several Redis commands work differently, such as blocking commands, we need a special care for them when implementing acquire/release semantics.
 
 (TODO)
+
+## Redis client
 
 ```python
 import redis
