@@ -5,7 +5,8 @@ Connection pools keeps a set of connections that can be reused over time.
 redis-py wraps a connection or a connection pool with a high-level client class combined with a command mixin.
 
 - To use a single connection: `Redis(host=..., port=...)`
-- To use connection pool: redis-py 5.0.1 has introduced a new API `Redis.from_pool()`, which should be the default.
+- To use (implicit) connection pool: `Redis.from_url()`
+- To use (explicit) connection pool: redis-py 5.0.1 has introduced a new API `Redis.from_pool()`, which should be the default.
   - The default connection pool implementation is not a pool actually (with `max_connections=2147483647`)...
   - A separate `BlockingConnectionPool` has many bugs, particularly for the asyncio usecase.
 
