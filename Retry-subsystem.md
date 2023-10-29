@@ -18,7 +18,7 @@ class RetryPolicy:
 
 
 # similar to tenacity
-async for attempt in client.retry()
+async for attempt in client.retry():
     async with attempt:
         await client.execute(...)
 ```
