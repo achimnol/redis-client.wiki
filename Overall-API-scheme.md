@@ -37,26 +37,11 @@ async with client:
         response = await client.execute_blocking("xread", ...)
 ```
 
-```python
-import redis
-
-client = await redis.SentinelClient(
-    connection_pool_opts={...},
-    socket_opts={...},
-    retry_policy=redis.RetryPolicy(...),
-)
-
-client = await redis.ClusterClient(
-    connection_pool_opts={...},
-    socket_opts={...},
-    retry_policy=redis.RetryPolicy(...),
-)
-```
 
 > **Note**
 > At the first stage, we will simply serialize and deserialize the request/response using the raw RESP3 spec instead of providing full functional wrappers of all Redis commands.
 
-** Go To**
+**Go To**
 
 * [[Connection Pool]]
 * [[Retry subsystem]]
