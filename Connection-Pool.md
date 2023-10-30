@@ -45,7 +45,7 @@ async fn fetch_an_integer() -> String {
 }
 ```
 
-### NRedistStack (C#)
+### NRedisStack (C#)
 
 ```csharp
 using NRedisStack;
