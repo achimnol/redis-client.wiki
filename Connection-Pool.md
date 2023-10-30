@@ -12,7 +12,7 @@ redis-py wraps a connection or a connection pool with a high-level client class 
   - The default connection pool implementation is not a pool actually (with `max_connections=2147483647`)...
   - A separate `BlockingConnectionPool` has many bugs, particularly for the asyncio usecase.
 
-### Lettuce (Advanced Java Redis client)
+### Lettuce (Java)
 
 ```java
 RedisClient client = RedisClient.create("redis://localhost");
@@ -29,7 +29,7 @@ set.get() == "OK"
 get.get() == "value"
 ```
 
-### redis-rs
+### redis-rs (Rust)
 
 ```rust
 use redis::cluster::ClusterClient;
@@ -43,6 +43,17 @@ async fn fetch_an_integer() -> String {
     let rv: String = connection.get("test").await.unwrap();
     return rv;
 }
+```
+
+### NRedistStack (C#)
+
+```csharp
+using NRedisStack;
+using NRedisStack.RedisStackCommands;
+using StackExchange.Redis;
+//...
+ConnectionMultiplexer redis = ConnectionMultiplexer.Connect("localhost");
+IDatabase db = redis.GetDatabase();
 ```
 
 ## Our approach
