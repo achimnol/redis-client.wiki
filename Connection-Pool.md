@@ -29,6 +29,22 @@ set.get() == "OK"
 get.get() == "value"
 ```
 
+### redis-rs
+
+```rust
+use redis::cluster::ClusterClient;
+use redis::AsyncCommands;
+
+async fn fetch_an_integer() -> String {
+    let nodes = vec!["redis://127.0.0.1/"];
+    let client = ClusterClient::new(nodes).unwrap();
+    let mut connection = client.get_async_connection().await.unwrap();
+    let _: () = connection.set("test", "test_data").await.unwrap();
+    let rv: String = connection.get("test").await.unwrap();
+    return rv;
+}
+```
+
 ## Our approach
 
 The redis-py's design itself sounds, but we need to cleanly separate the options passed to:
