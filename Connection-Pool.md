@@ -75,6 +75,7 @@ We will by default issue the [`HELLO`](https://redis.io/commands/hello/) command
 - RESP3 mode
 - set the username/password credentials if configured
 - client name (either auto-generated or explicitly configured)
+and also run a user-defined callback to issue additional commands like `CLIENT ...`.
 
 ## Proposed look of daily used APIs
 
