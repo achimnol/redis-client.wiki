@@ -1,0 +1,29 @@
+## Blocking commands
+
+Since several Redis commands work differently, such as blocking commands, we need a special care for them when implementing acquire/release semantics.
+
+An excerpt from the official Redis docs([XREADGROUP](https://redis.io/commands/xreadgroup/), [BLPOP](https://redis.io/commands/blpop/)) shows that blocking commands may return an empty result depending the command option.
+
+This command-level timeout should be added to the response timeout.
+
+```
+WHILE true
+    entries = XREADGROUP GROUP $GroupName $ConsumerName BLOCK 2000 COUNT 10 STREAMS mystream >
+    if entries == nil
+        puts "Timeout... try again"
+        CONTINUE
+    end
+
+    FOREACH entries AS stream_entries
+        FOREACH stream_entries as message
+            process_message(message.id,message.fields)
+
+            # ACK the message as processed
+            XACK mystream $GroupName message.id
+        END
+    END
+END
+```
+
+
+(TODO)
