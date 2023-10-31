@@ -28,5 +28,28 @@ WHILE true
 END
 ```
 
+## Timeouts
 
-(TODO)
+### Reference: [aiohttp](https://docs.aiohttp.org/en/stable/client_reference.html#aiohttp.ClientTimeout)
+
+```python
+class aiohttp.ClientTimeout(
+    *,
+    total=None,
+    connect=None,
+    sock_connect=None,
+    sock_read=None,
+)
+```
+
+We need to distinguish the timeout sources like aiohttp.
+
+* `redis.ClientError`
+  - `redis.ClientConnectionError`
+    - `redis.ClientConnectionTimeout`
+    - `redis.ClientSocketConnectionTimeout`
+    - ...
+  - ...
+* `redis.ServerError`
+  - `redis.ServerReadTimeout`
+  - ...
