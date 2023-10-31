@@ -115,3 +115,14 @@ async with client:
         async with attempt:
             response = await client.execute_blocking("xread", ...)
 ```
+
+### Some analogy
+
+```python
+import aiohttp
+
+async with aiohttp.ClientSession() as client:
+    async with client.get('http://python.org') as resp:
+        assert resp.status == 200
+        print(await resp.text())
+```
