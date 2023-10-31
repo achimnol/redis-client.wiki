@@ -44,6 +44,8 @@ class aiohttp.ClientTimeout(
 
 We need to distinguish the timeout sources like aiohttp.
 
+### Timeout exception hierarchy
+
 * `redis.ClientError`
   - `redis.ClientConnectionError`
     - `redis.ClientConnectionTimeout`
