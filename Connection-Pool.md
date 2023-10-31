@@ -69,6 +69,12 @@ There is no final form decided yet, but the connection pool API should be stable
 1. Make different client objects that implements different connection management schemes.
 1. Use the redis-py way: `Client.from_pool()`, `Client.from_url()`, but with clearer semantics: pool vs. single connection.
 
+### Initial connection setup
+
+We will by default issue the [`HELLO`](https://redis.io/commands/hello/) command to ensure:
+- RESP3 mode
+- set the username/password credentials if configured
+- client name (either auto-generated or explicitly configured)
 
 ## Proposed look of daily used APIs
 
