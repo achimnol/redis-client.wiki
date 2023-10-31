@@ -4,11 +4,6 @@ Since several Redis commands work differently, such as blocking commands, we nee
 
 An excerpt from the official Redis docs([XREADGROUP](https://redis.io/commands/xreadgroup/), [BLPOP](https://redis.io/commands/blpop/)) shows that blocking commands may return an empty result depending the command option.
 
-This command-level timeout should be added to the response timeout.
-
-> **Note**
-> We should also take care of the unit difference of timeouts by commands (e.g., XREADGROUP → milliseconds in integer, BLPOP → seconds in double floating point number).
-
 ```
 WHILE true
     entries = XREADGROUP GROUP $GroupName $ConsumerName BLOCK 2000 COUNT 10 STREAMS mystream >
@@ -27,6 +22,11 @@ WHILE true
     END
 END
 ```
+This command-level timeout should be added to the response timeout.
+
+> **Note**
+> We should also take care of the unit difference of timeouts by commands (e.g., XREADGROUP → milliseconds in integer, BLPOP → seconds in double floating point number).
+
 
 ## Timeouts
 
