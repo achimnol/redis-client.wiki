@@ -107,9 +107,11 @@ async with client:
     pipe.execute("set", "myvar", "asdf")
     pipe.execute("push", "mylist", "zxcv")
     async for attempt in client.retry():
-        await client.execute(pipe)
+        async with attempt:
+            await client.execute(pipe)
 
 async with client:
     async for attempt in client.retry(redis.RetryPolicy(...)):  # locally overridable
-        response = await client.execute_blocking("xread", ...)
+        async with attempt:
+            response = await client.execute_blocking("xread", ...)
 ```
