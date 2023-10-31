@@ -79,6 +79,8 @@ We will by default issue the [`HELLO`](https://redis.io/commands/hello/) command
 
 and also run a user-defined callback to issue additional commands like `CLIENT NO-EVICT`, etc.
 
+Any connection failures during this initial setup is regarded as a `redis.ClientConnectionError` so that the retry subsystem could recycle the connection.
+
 ## Proposed look of daily used APIs
 
 ```python
