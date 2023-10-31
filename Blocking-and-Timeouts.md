@@ -7,7 +7,7 @@ An excerpt from the official Redis docs([XREADGROUP](https://redis.io/commands/x
 This command-level timeout should be added to the response timeout.
 
 > **Note**
-> We should also take care of the unit difference of timeouts (e.g., XREADGROUP → milliseconds in integer, BLPOP → seconds in double floating point number) by commands.
+> We should also take care of the unit difference of timeouts by commands (e.g., XREADGROUP → milliseconds in integer, BLPOP → seconds in double floating point number).
 
 ```
 WHILE true
