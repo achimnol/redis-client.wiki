@@ -47,7 +47,8 @@ We need to distinguish the timeout sources like aiohttp.
 * `redis.ClientError`
   - `redis.ClientConnectionError`
     - `redis.ClientConnectionTimeout`
-    - `redis.ClientSocketConnectionTimeout`
+      - `redis.ClientConnectionPoolTimeout`
+      - `redis.ClientSocketConnectionTimeout`
     - ...
   - ...
 * `redis.ServerError`
