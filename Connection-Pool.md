@@ -121,3 +121,7 @@ async with aiohttp.ClientSession() as client:
         assert resp.status == 200
         print(await resp.text())
 ```
+
+### Helpers
+
+For one-off firing of a single command or a pipeline, we could provide a shorthand API to wrap above multiple `async with` blocks and the `async for` block.
