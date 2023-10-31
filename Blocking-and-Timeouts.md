@@ -6,6 +6,9 @@ An excerpt from the official Redis docs([XREADGROUP](https://redis.io/commands/x
 
 This command-level timeout should be added to the response timeout.
 
+> **Note**
+> We should also take care of the unit difference of timeouts (e.g., XREADGROUP → milliseconds in integer, BLPOP → seconds in double floating point number) by commands.
+
 ```
 WHILE true
     entries = XREADGROUP GROUP $GroupName $ConsumerName BLOCK 2000 COUNT 10 STREAMS mystream >
